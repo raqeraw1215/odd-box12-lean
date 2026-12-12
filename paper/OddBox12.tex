@@ -1,0 +1,329 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173753}
+\definecolor{link}{HTML}{145978}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={The penultimate coefficient of the boxed 12 distribution in odd length},
+ pdfauthor={AI-assisted research manuscript}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Boxed 12 in odd length}}
+\fancyhead[R]{\small\color{ink}11 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,:#1}}
+\newcommand{\cov}{\longrightarrow}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}The penultimate coefficient of the boxed \(12\)\\[3pt]distribution in odd length\par}
+\vspace{7pt}
+{\large Permutations one cover below the maximum Bruhat up-degree\par}
+\vspace{7pt}
+{\small Research manuscript \quad$\cdot$\quad 11 December 2026\par}
+\end{center}
+
+\begin{abstract}
+For odd \(n\ge7\), exactly \(4n-2\) permutations in \(S_n\) have
+\(\lfloor n^2/4\rfloor-1\) occurrences of the boxed pattern \(12\).
+Their cover graph is a balanced complete bipartite graph with one edge
+deleted. The endpoints of the missing edge form an increasing pair in
+exactly two permutations. In every other case they form an inversion
+and are consecutive in exactly one of the two orders, position or value.
+We give explicit decreasing-block constructions and a bijection proving
+the count. The finite-set theorem is formalized in Lean 4 with Mathlib.
+\end{abstract}
+
+\section{Introduction}
+For \(\pi\in S_n\), write \(i\prec j\) if \(i<j\) and \(\pi_i<\pi_j\).
+Write \(i\cov j\) if \(i\prec j\) and there is no \(k\) with
+\(i\prec k\prec j\). Put
+\[
+ b(\pi)=\#\{(i,j):i\cov j\},\qquad
+ D_n(q)=\sum_{\pi\in S_n}q^{b(\pi)}.
+\]
+Kitaev, Qiu and Xu~\cite[Proposition~8.1]{KQX} identify \(b\) with
+both the boxed \(12\) statistic and the up-degree in strong Bruhat order.
+The maximum is \(\lfloor n^2/4\rfloor\), attained by \(n\) permutations
+when \(n\) is odd~\cite[Corollary~8.3]{KQX}. We count the layer just below it.
+
+\section{Main theorem}
+\begin{theorem}\label{main}
+For every integer \(r\ge3\), put \(n=2r+1\). Then
+\[
+ \#\{\pi\in S_n:b(\pi)=r(r+1)-1\}
+   =[q^{r(r+1)-1}]D_n(q)=8r+2=4n-2.
+\]
+\end{theorem}
+The coefficient row below comes from the public tables in~\cite{data}.
+At \(n=5\), the actual count exceeds the proposed linear expression by four.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\(n\)&5&7&9&11&13&15\\
+\midrule
+\(\lfloor n^2/4\rfloor-1\)&5&11&19&29&41&55\\
+Coefficient&22&26&34&42&50&58\\
+\(4n-2\)&18&26&34&42&50&58\\
+\bottomrule
+\end{tabular}
+\end{center}
+The question arises from the last five entries in the coefficient row.
+Conjecture~8.5 in~\cite{KQX} concerns the unimodality of the full distribution.
+Theorem~\ref{main} determines one coefficient in odd length and leaves
+that conjecture open.
+
+\newpage
+\section{Preliminaries}
+Let \(G\) be the simple graph on positions obtained by forgetting the
+directions of the arrows. It has \(b(\pi)\) edges. A triangle on
+\(i<j<k\) would give \(i\cov j\cov k\) and \(i\cov k\), which is impossible.
+This is the up-degree counterpart of~\cite[Lemma~2.7]{AR}.
+
+\begin{lemma}\label{cut}
+A triangle-free graph on \(2r+1\) vertices with \(r(r+1)-1\) edges,
+where \(r\ge3\), is \(K_{r,r+1}\) with one edge removed.
+Its two parts and the missing edge are uniquely determined.
+\end{lemma}
+\begin{proof}
+Take a vertex of maximum degree \(d\), let \(U\) be its neighborhood
+and let \(W\) be the complement of \(U\). Since \(U\) is independent,
+each edge contributes once to the degree sum on \(W\), with one extra
+contribution for each of its \(s\) internal edges. Thus
+\[
+ r(r+1)-1+s=\sum_{w\in W}\deg(w)
+ \le d(2r+1-d)=r(r+1)-(d-r)(d-r-1).
+\]
+The product of the consecutive integers on the right is either zero
+or at least two. Hence \(d\in\{r,r+1\}\) and \(s\le1\). If \(s=1\),
+equality forces every vertex in \(W\) to have degree \(d\). The endpoints
+of its sole internal edge have disjoint sets of \(d-1\) neighbors in
+\(U\). This gives \(2(d-1)\le d\), contrary to \(d\ge3\).
+
+Both parts are therefore independent, and exactly one cross pair is
+missing. A vertex of degree \(r+1\) exists and must belong to the smaller
+part in any such partition. Its neighborhood gives the entire larger
+part, which also determines the missing pair.
+\end{proof}
+
+\paragraph{Recovering the permutation.}
+Knowing the graph on the \emph{ordered} positions suffices. Direct each
+edge towards the larger position. If \(i\prec j\), choose the least
+position \(t\) with \(i\prec t\) and either \(t=j\) or \(t\prec j\).
+Then \(i\cov t\). Iterating gives a directed path to \(j\), and every
+directed path has comparable endpoints. Reachability therefore gives
+all pairwise value comparisons. The rank of each value recovers \(\pi\).
+
+\paragraph{Notation.}
+Write \(x<y\) for the missing pair. Name the parts \(A,B\) so that
+\(x\in A,\ y\in B\), and put \(m=\card A,\ \ell=\card B\).
+There are two ordered choices for \((m,\ell)\). Each cross pair other
+than \(xy\) is ordered the same way in both coordinates and is a cover.
+Two points in the same part can be comparable.
+
+\begin{lemma}\label{middle}
+If \(a\cov b\cov c\), every common neighbor \(u\) of \(a,c\) satisfies
+\(a\cov u\cov c\).
+\end{lemma}
+\begin{proof}
+If \(u<a\), then \(u\prec a\prec c\) contradicts the edge \(uc\).
+If \(c<u\), then \(a\prec c\prec u\) contradicts the edge \(au\).
+The remaining order gives the claimed directions.
+\end{proof}
+
+\newpage
+\section{The missing pair}
+\paragraph{Increasing endpoints.}
+Suppose \(\pi_x<\pi_y\). A directed path from \(x\) to \(y\) starts
+\(x\cov b\cov a\) with \(b\in B\setminus\{y\}\) and
+\(a\in A\setminus\{x\}\). Indeed, the path alternates parts and cannot
+be a single edge. Since \(a<y\), we also have \(a\cov y\).
+Apply Lemma~\ref{middle} to \(b\cov a\cov y\). Every
+\(u\in A\setminus\{x\}\) satisfies \(b\cov u\cov y\).
+Now apply the lemma to \(x\cov b\cov u\). Every
+\(v\in B\setminus\{y\}\) satisfies \(x\cov v\cov u\).
+Thus the positions have the order
+\[
+ x,\qquad B\setminus\{y\},\qquad A\setminus\{x\},\qquad y.
+\]
+Take decreasing blocks of lengths \(1,\ell-1,m-1,1\), each using
+values smaller than every value of the next block. The covers are exactly
+the pairs between adjacent blocks. This realizes the required graph.
+The recovery argument gives uniqueness for fixed \(m,\ell\).
+
+\paragraph{Inverted endpoints.}
+Suppose \(\pi_y<\pi_x\). Inverting the permutation exchanges the two
+coordinates. Under \(u\mapsto\pi_u\) it preserves the cover graph, and
+the part containing the earlier missing endpoint becomes \(\pi(B)\).
+
+\begin{lemma}\label{gaps}
+If the missing pair is an inversion, then \(y=x+1\) or \(\pi_x=\pi_y+1\).
+\end{lemma}
+\begin{proof}
+Suppose \(x<z<y\) and \(\pi_y<\pi_t<\pi_x\).
+If \(z\in A,\ t\in B\), then \(z\cov y\) and \(t\cov x\), so
+\(t<z\) but \(\pi_t>\pi_z\). If \(z\in B,\ t\in A\), then
+\(x\cov z\) and \(y\cov t\), so \(z<t\) but \(\pi_z>\pi_t\).
+Both cases contradict the edge \(zt\).
+
+If \(z,t\in A\), then \(z\cov y\cov t\). Choose \(b\in B\setminus\{y\}\).
+If \(b<x\), the path \(b\cov z\cov y\cov t\) contradicts the edge \(bt\).
+If \(x<b\), then \(\pi_b>\pi_x>\pi_t\), so \(t\cov b\), and the path
+\(z\cov y\cov t\cov b\) contradicts the edge \(zb\).
+If \(z,t\in B\), pass to the inverse. The point \(\pi_t\) now lies
+between the missing positions and \(\pi_z\) has intermediate value.
+Both belong to the part containing the earlier endpoint, just treated.
+\end{proof}
+
+It suffices to classify inversions with consecutive values. Those with
+consecutive positions are their inverses. We still have to show that
+these classes do not overlap.
+
+\paragraph{Consecutive values.}
+Assume \(\pi_x=\pi_y+1\). If \(a\in A\) precedes \(x\), then
+\(a\cov y\), so \(a\prec x\). The first step \(a\cov b\) towards \(x\)
+has \(b\prec x\) since \(a,x\) are in the same part. As \(b\ne y\),
+consecutiveness implies \(\pi_b<\pi_y\), contradicting \(a\cov y\).
+If \(b\in B\) follows \(y\), then \(x\cov b\), so \(y\prec b\).
+The first step \(y\cov a\) towards \(b\) has \(a\prec b\) and \(a\ne x\).
+Thus \(\pi_x<\pi_a\), contradicting \(x\cov b\).
+Consequently \(x\) is first in \(A\) and \(y\) is last in \(B\).
+
+In particular, there are at most \(\ell-1\) positions before \(x\)
+and at most \(m-1\) positions after \(y\). Our next step is to show
+that one of these counts vanishes. This removes one free parameter
+from the enumeration.
+
+\newpage
+\section{Construction and enumeration}
+Continue with consecutive values. Let \(P\) consist of positions before
+\(x\) and \(S\) of positions after \(y\). We have \(P\subseteq B\) and
+\(S\subseteq A\). If \(b\in P\) and \(a\in S\), then \(b\cov x\) and
+\(y\cov a\). Since \(\pi_x=\pi_y+1\) and \(a\ne x\), we have
+\(b\prec x\prec a\), contradicting the edge \(ba\).
+Hence at least one of \(P,S\) is empty.
+
+Between \(x\) and \(y\), the \(A\)-positions \(U\) precede the
+\(B\)-positions \(V\). Otherwise some \(b\in V,\ a\in U\) would give
+\(x\cov b\cov a\cov y\). Put \(i=\card P\) and \(j=\card S\).
+The possible lengths satisfy
+\begin{equation}\label{parameters}
+ 0\le i<\ell,\qquad 0\le j<m,\qquad ij=0.
+\end{equation}
+For any such choice use the following block orders, with
+\(\card U=m-1-j\) and \(\card V=\ell-1-i\).
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Increasing position&\(P\)&\(x\)&\(U\)&\(V\)&\(y\)&\(S\)\\
+Increasing value&\(P\)&\(U\)&\(y\)&\(x\)&\(V\)&\(S\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Assign intervals of values in the second row's order and write each
+block in decreasing order of value from left to right. Omit empty blocks.
+
+\paragraph{Checking every cover.}
+Group the positions as \(P,(xU),(Vy),S\). Each group decreases.
+All pairs across groups increase except \(xy\).
+An increasing pair between adjacent groups is a cover, since any
+intervening point in the earlier group is too low and any in the later
+group is too high. If \(P\ne\varnothing\), then \(j=0\), so a point
+of \(U\) separates every pair from \(P\) to \((Vy)\).
+If \(S\ne\varnothing\), then \(i=0\), so a point of \(V\) separates
+every pair from \((xU)\) to \(S\). There are no pairs from \(P\) to \(S\).
+The groups alternate \(B,A,B,A\), giving precisely the required graph.
+The positions of both parts and of \(x,y\) are fixed by the parameters,
+so recovery proves uniqueness. Also \(U\) or \(V\) is nonempty. Thus
+the two alternatives in Lemma~\ref{gaps} are disjoint.
+
+\paragraph{Reading the parameters.}
+For example, take \(m=3,\ell=4,i=1,j=0\). The nonempty blocks in
+position order are \(1\mid 5\mid 32\mid 76\mid 4\).
+Here \(x=2,y=7\), and the consecutive values \(5,4\) are separated
+by both middle blocks. The inverse is \(1437265\), with the missing
+positions \(4,5\).
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For each ordered choice of sizes, \eqref{parameters} gives
+\(\ell+m-1=2r\) possibilities, counting \((0,0)\) once. Explicitly,
+\(t=m-1+i-j\) runs through \(0,\ldots,2r-1\), with inverse
+\(i=\max(0,t-m+1)\), \(j=\max(0,m-1-t)\).
+Lemma~\ref{cut} recovers the sizes and the endpoints, hence \(i=x-1\)
+and \(j=n-y\). Inversion bijects these \(4r\) permutations with the
+\(4r\) having consecutive positions and inverted endpoints.
+The increasing case contributes one permutation per ordered choice.
+The total is \(2+4r+4r=8r+2\).
+\end{proof}
+
+\newpage
+\section{Examples and related work}
+At \(n=7\), the increasing case gives \(1432657\) and \(1326547\).
+The other 24 permutations split evenly between the two inversion
+classes. This accounts for the coefficient \(26\) recorded
+in~\cite[Remark~8.4]{KQX}.
+
+Adin and Roichman~\cite[Proposition~2.9]{AR} classify permutations of
+maximum down-degree. Complementing the values by \(c_i=n+1-\pi_i\)
+turns every increasing empty rectangle into a decreasing one.
+The map \(i\mapsto c_i\) identifies our graph with their strong descent
+graph of \(c\), giving the same count for down-degree.
+The triangle-free non-bipartite bound recalled in~\cite{ZFL} also gives
+bipartiteness since \(r^2+1<r(r+1)-1\). Lemma~\ref{cut} gives a direct
+proof. The fixed-degree range \(n\ge2k\) in~\cite{scope} excludes
+\(k=r(r+1)-1\), for which \(2k-n=2r^2-3\).
+
+\section{Formal verification and computation}
+The Lean 4 project uses Lean and Mathlib v4.24.0. In the namespace
+\texttt{OddBox12}, the theorem \texttt{odd\_box12\_penultimate} counts
+permutations of \(\mathrm{Fin}(2r+1)\) by filtering the full finite set
+of bijections. Subtracting one from positions and values preserves
+every strict comparison. The statistic counts ordered pairs directly.
+The proof constructs a bijection from a disjoint union of a two-element
+set and two copies of \(\{0,1\}\times\{0,\ldots,2r-1\}\).
+Lean reports only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. A separate kernel replay checks all nine project
+modules against their imported dependencies.
+
+Exhaustive checks at lengths \(5,7,9\)
+give \(22,26,34\). At lengths \(7,9\) the generated and enumerated
+sets agree. No finite check enters the proof.
+
+\paragraph{Provenance.}
+The requester supplied the question and data sources.
+OpenAI Codex agents reviewed the literature, developed the classification,
+wrote the manuscript and Lean project, and ran the checks.
+The accompanying search report records the limits of the priority
+assessment. This manuscript has not undergone independent human peer review.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{AR} R. M. Adin and Y. Roichman,
+\href{https://www.mat.univie.ac.at/~slc/s/s53adinroi.pdf}{\emph{On degrees in the Hasse diagram of the strong Bruhat order}}.
+\arxiv{math/0505020}.
+\bibitem{KQX} S. Kitaev, D. Qiu and C. Xu,
+\emph{Coincidences and growth of boxed mesh patterns} (2026).
+\arxiv{2609.13764}.
+\bibitem{ZFL} L. Zou, L. Feng and Y. Li,
+\emph{Spectral extremal problems for non-bipartite graphs without odd cycles}.
+\arxiv{2507.11817}.
+\bibitem{data} Is It Solved,
+\href{https://github.com/isitsolved/journal/blob/37551949f83b7867acbf41e8a15ed605b8271ff8/papers/iis-2611-00212-boxed-12-counts-on-permutations-exact-unimodality-checks/README.md}{\emph{Boxed 12 counts on permutations: exact unimodality checks}},
+iis:2611.00212 (2026), coefficient tables through \(n=15\).
+\bibitem{scope} SCOPE2026,
+\href{https://github.com/SCOPE-Science/SCOPE2026/blob/1e494d20be453d7a26ace24364c156f4d4dffa20/2026/11/02/polynomial-stabilization-of-fixed-low-bruhat-up-degree-layers--ab2bac71ce92/RESULT.md}{\emph{Polynomial stabilization of fixed low Bruhat up-degree layers}}
+(2 November 2026).
+\end{thebibliography}
+\endgroup
+\end{document}

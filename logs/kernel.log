@@ -1,0 +1,17 @@
+$ lake env lean --run scripts/Replay.lean
+Lean 4.24.0, external base without OddBox12, trust level 0
+replaying OddBox12.Basic (11 fresh declarations)
+replaying OddBox12.Order (16 fresh declarations)
+replaying OddBox12.Graph (50 fresh declarations)
+replaying OddBox12.Layer (8 fresh declarations)
+replaying OddBox12.Chain (5 fresh declarations)
+replaying OddBox12.Gap (33 fresh declarations)
+  shared theorem OddBox12.Cov.eq_1 in OddBox12.Construct matches earlier replay
+replaying OddBox12.Construct (138 fresh declarations)
+replaying OddBox12.Codes (62 fresh declarations)
+replaying OddBox12 (2 fresh declarations)
+Confirmed OddBox12.odd_box12_penultimate in the replayed environment.
+Repeated copies of already verified theorems: 1.
+Kernel replay succeeded for 325 fresh declarations in 9 project modules.
+Exit status: 0
+End 2026-12-11T21:25:13.345136-08:00

@@ -1,0 +1,27 @@
+$ lake env lean Audit.lean
+def OddBox12.Cov : {n : ℕ} → Equiv.Perm (Fin n) → Fin n → Fin n → Prop :=
+fun {n} p i j => i < j ∧ p i < p j ∧ ∀ (k : Fin n), i < k → k < j → p i < p k → p k < p j → False
+def OddBox12.b : {n : ℕ} → Equiv.Perm (Fin n) → ℕ :=
+fun {n} p => #{z | OddBox12.Cov p z.1 z.2}
+OddBox12.odd_box12_penultimate (r : ℕ) (hr : 3 ≤ r) : #{p | OddBox12.b p = r * (r + 1) - 1} = 8 * r + 2
+'OddBox12.odd_box12_penultimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+expanded_count (r : ℕ) (hr : 3 ≤ r) :
+  #{p |
+        #{ij |
+              ij.1 < ij.2 ∧
+                p ij.1 < p ij.2 ∧ ∀ (k : Fin (2 * r + 1)), ij.1 < k → k < ij.2 → p ij.1 < p k → p k < p ij.2 → False} =
+          r * (r + 1) - 1} =
+    8 * r + 2
+'expanded_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBox12.near_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBox12.on_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBox12.chain_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBox12.gap_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBox12.makeChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBox12.makeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBox12.Classification.exists_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBox12.Classification.exists_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBox12.Classification.same_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBox12.Classification.same_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status: 0
+All 12 dependency checks passed.

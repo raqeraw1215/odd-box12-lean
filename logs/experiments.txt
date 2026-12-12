@@ -1,0 +1,10 @@
+Python 3.11.0
+Command: python scripts/check.py
+n=5, b=5, exhaustive count=22
+  Boundary case confirmed: 22 differs from 8r+2 = 18.
+n=7, b=11, exhaustive count=26
+  All 26 template outputs are distinct and match the full set.
+n=9, b=19, exhaustive count=34
+  All 34 template outputs are distinct and match the full set.
+All checks passed.
+Exit status: 0

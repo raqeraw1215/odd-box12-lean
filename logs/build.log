@@ -1,0 +1,82 @@
+Start 2026-12-11T21:24:05.035476-08:00
+Existing .lake/build at start: False
+Source scan passed.
+609243ef85cc347b1465afb73012bed9a80ab60b991d9af2532dbf2aefcf1430  Audit.lean
+0fcb856b51644ff4ee5787638f4b48934eed0ff258a657a1f1998f835366ae0b  OddBox12.lean
+64be752cc1d162dd4c2cd43f0fb71f2eaf326f96380b233731cd803e7a6851c8  OddBox12/Basic.lean
+48f6bc4646f175e651f9981417d84494d9db0cebbe2b2b09bdb2521ac5369837  OddBox12/Chain.lean
+f524227f6d3d355f4fe21290835991eb4cb99291ba75ffc32c6fb4e1e6253808  OddBox12/Codes.lean
+6e5cd58633d347a92c1c16ebc89dca64b6b5ef627d991853430760b466f32086  OddBox12/Construct.lean
+e9070e9d18a520285ef23ecf7c04b45cb9eb14155ce3e28bf4fe7da811c2a08d  OddBox12/Gap.lean
+3bc807e5efb96536586c8226e2daeefb8d942f057897dacf9e425e09de6e662e  OddBox12/Graph.lean
+a979659c1cdadd5b7fb9d4a9476e04da55649ee531b42679533ba0bc0b737630  OddBox12/Layer.lean
+2f26bfd57202037d50b864fb9a1d07f869ca11b66c1cb6b14c8d4237c3f38084  OddBox12/Order.lean
+67f30a5be11f495b09f965f6e5c3829f969a1bdb9231f0af842540583442cc20  lake-manifest.json
+bc33b2139a8b5e00c23368c8313ad2f7a76586faf76933558f914fd9bb3870a3  lakefile.toml
+42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
+dea1e5d8f6b832eedf67963d743fd07de77f899cf4d614cfb6b190eea513f0e1  scripts/Replay.lean
+f26141b064ab35c54fc927fbbbc1b9de4ba983ebb185132873fbfc2ca042aaf4  scripts/verify.py
+$ lean --version
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Exit status: 0
+$ lake --version
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+Exit status: 0
+$ lake build
+✔ [938/947] Built OddBox12.Basic (6.5s)
+✔ [939/947] Built OddBox12.Graph (8.3s)
+✔ [940/947] Built OddBox12.Order (12s)
+✔ [941/947] Built OddBox12.Construct (12s)
+✔ [942/947] Built OddBox12.Chain (7.0s)
+✔ [943/947] Built OddBox12.Gap (7.0s)
+✔ [944/947] Built OddBox12.Layer (8.0s)
+✔ [945/947] Built OddBox12.Codes (7.7s)
+✔ [946/947] Built OddBox12 (7.7s)
+Build completed successfully (947 jobs).
+Exit status: 0
+$ git -C .lake/packages/mathlib rev-parse HEAD
+f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+Exit status: 0
+$ git -C .lake/packages/mathlib status --porcelain --untracked-files=no
+Exit status: 0
+$ git -C .lake/packages/plausible rev-parse HEAD
+dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
+Exit status: 0
+$ git -C .lake/packages/plausible status --porcelain --untracked-files=no
+Exit status: 0
+$ git -C .lake/packages/LeanSearchClient rev-parse HEAD
+99657ad92e23804e279f77ea6dbdeebaa1317b98
+Exit status: 0
+$ git -C .lake/packages/LeanSearchClient status --porcelain --untracked-files=no
+Exit status: 0
+$ git -C .lake/packages/importGraph rev-parse HEAD
+d768126816be17600904726ca7976b185786e6b9
+Exit status: 0
+$ git -C .lake/packages/importGraph status --porcelain --untracked-files=no
+Exit status: 0
+$ git -C .lake/packages/proofwidgets rev-parse HEAD
+556caed0eadb7901e068131d1be208dd907d07a2
+Exit status: 0
+$ git -C .lake/packages/proofwidgets status --porcelain --untracked-files=no
+Exit status: 0
+$ git -C .lake/packages/aesop rev-parse HEAD
+725ac8cd67acd70a7beaf47c3725e23484c1ef50
+Exit status: 0
+$ git -C .lake/packages/aesop status --porcelain --untracked-files=no
+Exit status: 0
+$ git -C .lake/packages/Qq rev-parse HEAD
+dea6a3361fa36d5a13f87333dc506ada582e025c
+Exit status: 0
+$ git -C .lake/packages/Qq status --porcelain --untracked-files=no
+Exit status: 0
+$ git -C .lake/packages/batteries rev-parse HEAD
+8da40b72fece29b7d3fe3d768bac4c8910ce9bee
+Exit status: 0
+$ git -C .lake/packages/batteries status --porcelain --untracked-files=no
+Exit status: 0
+$ git -C .lake/packages/Cli rev-parse HEAD
+91c18fa62838ad0ab7384c03c9684d99d306e1da
+Exit status: 0
+$ git -C .lake/packages/Cli status --porcelain --untracked-files=no
+Exit status: 0
+End 2026-12-11T21:24:51.408827-08:00

@@ -1,0 +1,7 @@
+/.lake/
+/tmp/
+/.tools/
+__pycache__/
+*.pyc
+/output/*.zip
+/output/*.sha256
