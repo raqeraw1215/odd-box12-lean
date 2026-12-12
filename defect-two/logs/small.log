@@ -1,0 +1,5 @@
+n=7 tested=5040 b=10 total=129 A=7 B=34 C=32 D=22 nonbipartite=34
+  Exact permutation and graph class match for 95 bipartite cases.
+n=9 tested=362880 b=18 total=125 A=9 B=44 C=42 D=30 nonbipartite=0
+  Exact permutation and graph class match for 125 bipartite cases.
+The nine-point example matches the construction.

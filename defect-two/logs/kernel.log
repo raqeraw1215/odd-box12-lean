@@ -1,0 +1,24 @@
+$ lake env lean --run scripts/Replay.lean
+Lean 4.24.0, external base without BoxTwo, trust level 0
+replaying BoxTwo.Basic (15 fresh declarations)
+replaying BoxTwo.Graph (33 fresh declarations)
+replaying BoxTwo.Height (49 fresh declarations)
+replaying BoxTwo.Profile (36 fresh declarations)
+replaying BoxTwo.Board (57 fresh declarations)
+replaying BoxTwo.Budget (27 fresh declarations)
+replaying BoxTwo.Realize (56 fresh declarations)
+  shared theorem BoxTwo.idx.eq_1 in BoxTwo.Score matches earlier replay
+  shared theorem BoxTwo.cell.eq_1 in BoxTwo.Score matches earlier replay
+replaying BoxTwo.Score (30 fresh declarations)
+replaying BoxTwo.Naming (23 fresh declarations)
+replaying BoxTwo.Scan (18 fresh declarations)
+replaying BoxTwo.Classification (6 fresh declarations)
+replaying BoxTwo.GapCount (61 fresh declarations)
+replaying BoxTwo.CountTable (90 fresh declarations)
+replaying BoxTwo.Count (10 fresh declarations)
+replaying BoxTwo (1 fresh declarations)
+Confirmed BoxTwo.odd_box12_defect_two in the replayed environment.
+Repeated copies of already verified theorems: 2.
+Kernel replay succeeded for 512 fresh declarations in 15 project modules.
+Exit status: 0
+End 2026-12-11T21:45:02.322850-08:00

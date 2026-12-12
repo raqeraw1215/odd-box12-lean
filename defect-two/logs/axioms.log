@@ -1,0 +1,19 @@
+$ lake env lean Audit.lean
+def BoxTwo.Cov : {n : ℕ} → Equiv.Perm (Fin n) → Fin n → Fin n → Prop :=
+fun {n} p i j => i < j ∧ p i < p j ∧ ∀ (k : Fin n), i < k → k < j → p i < p k → p k < p j → False
+def BoxTwo.b : {n : ℕ} → Equiv.Perm (Fin n) → ℕ :=
+fun {n} p => #{z | BoxTwo.Cov p z.1 z.2}
+BoxTwo.odd_box12_defect_two (r : ℕ) (hr : 4 ≤ r) : #{p | BoxTwo.b p = r * (r + 1) - 2} = 30 * r + 5
+'BoxTwo.odd_box12_defect_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+expanded_count (r : ℕ) (hr : 4 ≤ r) :
+  #{p |
+        #{ij |
+              ij.1 < ij.2 ∧
+                p ij.1 < p ij.2 ∧ ∀ (k : Fin (2 * r + 1)), ij.1 < k → k < ij.2 → p ij.1 < p k → p k < p ij.2 → False} =
+          r * (r + 1) - 2} =
+    30 * r + 5
+'expanded_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxTwo.layer_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxTwo.profile_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status: 0
+All 4 dependency checks passed.

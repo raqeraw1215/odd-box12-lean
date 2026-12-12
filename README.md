@@ -1,4 +1,15 @@
-# The penultimate coefficient of the boxed 12 distribution in odd length
+# The boxed 12 distribution in odd length
+
+Two independent Lean 4 projects count permutations just below the maximum strong Bruhat up-degree. Write $n=2r+1$ and $M=r(r+1)$.
+
+| Exponent | Number of permutations | Range | Paper | Lean project |
+|---|---:|---|---|---|
+| $M-1$ | $8r+2=4n-2$ | $r\ge3$ | [One cover below the maximum](output/pdf/OddBox12.pdf) | [Root theorem](OddBox12.lean) |
+| $M-2$ | $30r+5=15n-10$ | $r\ge4$ | [Two covers below the maximum](https://github.com/raqeraw1215/odd-box12-lean/blob/main/defect-two/output/pdf/BoxTwo.pdf) | [Defect-two project](https://github.com/raqeraw1215/odd-box12-lean/tree/main/defect-two) |
+
+For the second paper, see the [LaTeX source](https://github.com/raqeraw1215/odd-box12-lean/blob/main/defect-two/paper/BoxTwo.tex), [formal theorem](https://github.com/raqeraw1215/odd-box12-lean/blob/main/defect-two/BoxTwo.lean) and [verification records](https://github.com/raqeraw1215/odd-box12-lean/tree/main/defect-two/logs). Run its build commands from `defect-two/`. The instructions below apply to the first paper.
+
+## The penultimate coefficient
 
 **Result.** Let $b(\pi)$ count increasing pairs of positions whose open rectangle contains no other point of the permutation. For every integer $r\ge 3$ and $n=2r+1$,
 
@@ -10,7 +21,7 @@ $$
 
 Equivalently this counts permutations one cover below the maximum strong Bruhat up-degree. Complementing all values gives the same count for down-degree. At $n=5$ the answer is 22 instead of 18. [Kitaev, Qiu and Xu, Conjecture 8.5](https://arxiv.org/html/2609.13764v1#S8) asks for unimodality of the whole distribution and remains outside this result.
 
-[English paper](output/pdf/OddBox12.pdf) · [LaTeX](paper/OddBox12.tex) · [Prior art](PRIOR_ART.md) · [文献复核](Literature.md) · [Lean proof](OddBox12.lean) · [Axiom output](logs/axioms.log)
+[English paper](output/pdf/OddBox12.pdf) · [LaTeX](paper/OddBox12.tex) · [Prior art](PRIOR_ART.md) · [Data and literature notes](Literature.md) · [Lean proof](OddBox12.lean) · [Axiom output](logs/axioms.log)
 
 ## The proof
 

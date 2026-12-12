@@ -1,0 +1,11 @@
+name = "BoxTwo"
+version = "1.0.0"
+defaultTargets = ["BoxTwo"]
+
+[[lean_lib]]
+name = "BoxTwo"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.24.0"

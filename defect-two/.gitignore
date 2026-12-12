@@ -1,0 +1,9 @@
+/.lake/
+/tmp/
+__pycache__/
+*.pyc
+/output/*.zip
+/output/*.sha256
+/output/pdf/*.zh.pdf
+*.zh.md
+/scripts/typeset_zh.py

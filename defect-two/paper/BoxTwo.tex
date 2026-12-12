@@ -1,0 +1,412 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173753}
+\definecolor{link}{HTML}{145978}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={The second subleading coefficient of the boxed 12 distribution in odd length},
+ pdfauthor={AI-assisted research manuscript}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Boxed 12 in odd length}}
+\fancyhead[R]{\small\color{ink}11 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,:#1}}
+\newcommand{\cov}{\longrightarrow}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}The second subleading coefficient of the boxed \(12\)\\[3pt]distribution in odd length\par}
+\vspace{7pt}
+{\large Permutations two covers below the maximum Bruhat up-degree\par}
+\vspace{7pt}
+{\small Research manuscript \quad$\cdot$\quad 11 December 2026\par}
+\end{center}
+
+\begin{abstract}
+For odd \(n\ge9\), exactly \(15n-10\) permutations in \(S_n\) have
+\(\lfloor n^2/4\rfloor-2\) occurrences of the boxed pattern \(12\).
+A dominating edge in the cover graph determines a canonical decomposition
+into two, three or four antichains. We encode the relative orders of
+adjacent levels by Ferrers diagrams with at most two cells in total.
+We prove that every admissible choice gives a unique permutation and
+refine the count by the incidence of the missing edges. The bijection and
+the total count are formalized in Lean 4 with Mathlib.
+\end{abstract}
+
+\section{Introduction}
+For \(\pi\in S_n\), write \(i\prec j\) if \(i<j\) and \(\pi_i<\pi_j\).
+Write \(i\cov j\) if \(i\prec j\) and there is no \(k\) with
+\(i\prec k\prec j\). Thus the open rectangle between the two points
+of the permutation plot is empty. Put
+\[
+ b(\pi)=\#\{(i,j):i\cov j\},\qquad D_n(q)=\sum_{\pi\in S_n}q^{b(\pi)}.
+\]
+Kitaev, Qiu and Xu~\cite[Proposition~8.1]{KQX} identify \(b\) with the
+boxed \(12\) statistic and the up-degree in strong Bruhat order.
+For odd \(n\) the maximum is \(M=\lfloor n^2/4\rfloor\) and its
+multiplicity is \(n\)~\cite[Corollary~8.3]{KQX}. The companion
+paper~\cite{one} gives \([q^{M-1}]D_n(q)=4n-2\) for odd \(n\ge7\).
+
+\section{Main theorem}
+\begin{theorem}\label{main}
+For every integer \(r\ge4\), put \(n=2r+1\). Then
+\[
+ \#\{\pi\in S_n:b(\pi)=r(r+1)-2\}
+   =[q^{r(r+1)-2}]D_n(q)=30r+5=15n-10.
+\]
+\end{theorem}
+The coefficient row is from the public tables in~\cite{data}.
+The entry at length seven also appears in~\cite[Remark~8.4]{KQX}.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\(n\)&7&9&11&13&15\\
+\midrule
+\(M-2\)&10&18&28&40&54\\
+Coefficient&129&125&155&185&215\\
+\(15n-10\)&95&125&155&185&215\\
+\bottomrule
+\end{tabular}
+\end{center}
+The discrepancy at \(n=7\) comes from non-bipartite cover graphs.
+The last four entries suggest the formula. We address this coefficient alone,
+leaving the unimodality conjecture in~\cite[Conjecture~8.5]{KQX} open.
+
+\newpage
+\section{The cover graph and its levels}
+Forget the directions of the covers to obtain a simple graph \(G\) on
+positions. It has \(b(\pi)\) edges. A triangle on \(i<j<k\) would give
+\(i\cov j\cov k\) and \(i\cov k\), which is impossible.
+A \emph{dominating edge} is an edge whose endpoints' neighborhoods
+together contain every vertex.
+
+\begin{lemma}\label{cut}
+If \(r\ge4\) and \(b(\pi)=r(r+1)-2\), then \(G\) is bipartite and has
+a dominating edge. It is either \(K_{r-1,r+2}\) or \(K_{r,r+1}\)
+with two edges removed.
+\end{lemma}
+\begin{proof}
+Let \(U\) be the neighborhood of a vertex \(v\) of maximum degree \(d\).
+Then \(U\) is independent. Put \(W=V(G)\setminus U\). If \(xy\) is
+an edge inside \(W\), its endpoints have disjoint neighborhoods in \(U\).
+At most \(d+1\) edges remain on \(U\cup\{x,y\}\). Counting all other
+edges by the degrees in \(W\setminus\{x,y\}\) gives
+\[
+ e(G)\le d+1+d(\card W-2)=1+d(2r-d)\le r^2+1.
+\]
+Our edge count exceeds this by \(r-3>0\), so \(W\) is independent.
+If each vertex in \(U\) missed a vertex in \(W\), we would have
+\(e(G)\le d(\card W-1)\le r^2\). Thus some \(u\in U\) sees all of \(W\),
+and \(uv\) dominates the graph.
+
+Writing the smaller part size as \(r-k\), the number of cross pairs is
+\((r-k)(r+1+k)=r(r+1)-k(k+1)\). Thus \(k=0\) or \(1\),
+giving the stated possibilities.
+\end{proof}
+
+\begin{lemma}\label{levels}
+A permutation with a dominating cover edge has a unique assignment of
+integer levels with minimum zero in which every cover rises by one.
+There are two to four nonempty levels. Each is an antichain. Every
+pair separated by at least two levels increases in both coordinates.
+\end{lemma}
+\begin{proof}
+Name the endpoints so that \(u\cov v\), and form the four sets
+\[
+ L=\{x:x\cov u\},\quad A=\{x:x\cov v\},\quad
+ B=\{x:u\cov x\},\quad R=\{x:v\cov x\}.
+\]
+They partition the points by domination and triangle-freeness.
+Since \(u\in A\) and \(v\in B\), only the first and last sets can be
+empty. Omit empty sets and number the rest consecutively from zero.
+
+Points in one set share a cover neighbor on the same side in the order,
+so are incomparable. Pairs from \(L\) to \(B\), from \(A\) to \(R\),
+or from \(L\) to \(R\) increase through \(u\), \(v\), or both.
+For \(l\in L,a\in A,b\in B,t\in R\), the relations
+\(a\prec l,\ b\prec a,\ t\prec b\) would respectively contradict
+\(a\cov v,\ u\cov v,\ u\cov b\). Thus every comparable pair rises,
+and exactly the comparable pairs on successive levels are covers.
+Any two assignments differ by a constant along every edge. The graph
+is connected by domination, and the minimum fixes that constant.
+\end{proof}
+
+\newpage
+\section{A bijection with pairs of coordinate orders}
+Write \(s_0,s_1,s_2,s_3\) for the level sizes, appending zeros.
+Their sum is \(n\), with \(s_0,s_1>0\) and \(s_3>0\) only if \(s_2>0\).
+Label the points on level \(i\) by their ranks \(k=0,\ldots,s_i-1\)
+in position order. In increasing value order the same point has rank
+\(s_i-1-k\) on its level. Write \(j_c\) for the rank in coordinate \(c\).
+
+For each pair of successive levels \(i,i+1\) and each coordinate \(c\),
+record a cell whenever a point \(y\) of the higher level precedes a
+point \(x\) of the lower level in that coordinate. Its offsets are
+\[
+ (a,b)=\bigl(s_i-1-j_c(x),\,j_c(y)\bigr),\qquad
+ 0\le a<s_i,\quad 0\le b<s_{i+1}.
+\]
+Within each rectangle the cells form a Ferrers diagram. Replacing \(x\)
+by a later point or \(y\) by an earlier one preserves the reversal,
+so the cells are closed under decreasing either offset.
+
+Let \(g\) count the cells over both coordinates and all boundaries.
+A pair cannot be reversed in both coordinates by Lemma~\ref{levels}.
+Thus the adjacent pairs that fail to be covers contribute one cell each.
+With \(m=s_0+s_2\) and \(\ell=s_1+s_3\), we have
+\begin{equation}\label{score}
+ b(\pi)=s_0s_1+s_1s_2+s_2s_3-g=m\ell-s_0s_3-g.
+\end{equation}
+Call the sizes and diagrams \emph{admissible} if they obey the conditions
+above on sizes, offsets and downward closure, and
+\begin{equation}\label{choices}
+ (m,\ell,s_0s_3+g)\in
+ \{(r-1,r+2,0),(r+2,r-1,0),(r,r+1,2),(r+1,r,2)\}.
+\end{equation}
+These are the only possibilities by Lemma~\ref{cut}.
+
+\begin{lemma}\label{realize}
+For \(r\ge4\) the admissible data are in bijection with the permutations
+counted by Theorem~\ref{main}.
+\end{lemma}
+\begin{proof}
+First, \(s_1>g\), and \(s_2>g\) if there are four levels.
+Indeed, when \(s_3=0\) we have \(s_1=\ell\ge3\) and \(g\le2\).
+Otherwise \(s_0s_3=2-g\), so both outer sizes are at most \(2-g\),
+whereas \(m,\ell\ge4\). Each interior level and at least one side of
+each boundary therefore has a point involved in no cell, since each
+cell uses at most one point on any given level.
+
+On each axis order a level by its prescribed ranks. Compare different
+levels in increasing level order except for the indicated reversals.
+These comparisons form a strict total order. To see transitivity,
+exclude a directed triangle. On two levels downward closure suffices,
+since the higher points preceding a fixed lower point form a prefix,
+and the lower points following a fixed higher point form a suffix.
+On three levels a cycle would require three consecutive levels and
+two reversals through the same middle point. The prefix up to that
+point and the suffix from it would together use the entire middle
+level, which has an unused point.
+
+No pair can reverse on both axes. Otherwise the two prefixes on the
+higher level would contain the same higher point and run from opposite
+ends, covering the whole level. The two suffixes would likewise cover
+the whole lower level. This contradicts the unused point on at least
+one of the two levels.
+
+\newpage
+Send each point's rank in the position order to its rank in the value
+order. All increasing pairs rise in level, so adjacent increasing pairs
+are covers. For points at least two levels apart, an unused point on
+the level immediately above the lower one lies strictly between them
+on both axes. Thus no further covers occur, and \eqref{score} gives the
+required count. Both total orders were determined by the data.
+Conversely, the constructed permutation recovers its normalized levels
+by Lemma~\ref{levels}, then the labels within each level, and finally
+every cell. This proves both uniqueness assertions.
+\end{proof}
+
+\section{Enumeration}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix the ordered sizes \(m,\ell\) in \eqref{choices}. If the graph is
+complete bipartite, then \(s_3=g=0\). The sizes are
+\((x,\ell,m-x,0)\) for \(1\le x\le m\). Summing \(m\) over both
+orders gives \(2r+1\) permutations.
+
+Now \(s_0s_3+g=2\). A one-cell diagram must consist of \((0,0)\).
+A two-cell diagram adds either \((1,0)\) or \((0,1)\), if it fits.
+There are three cases.
+
+\emph{Two levels.} One cell on each axis gives one choice. Two cells
+on one axis give two shapes on either axis. This contributes five.
+
+\emph{Three levels.} Write the sizes as \(x,\ell,m-x\), with \(1\le x<m\).
+The two boundaries and two axes give four rectangles. One cell in each
+of two rectangles gives \(\binom42=6\) choices. Both cells in one
+rectangle give eight more, less two if \(x=1\) and less two if
+\(m-x=1\). Summing over \(x\) gives \(14(m-1)-4=14m-18\).
+
+\emph{Four levels.} Put \(x=s_0,z=s_3\). The interior sizes are
+\(\ell-z,m-x\). For \(xz=1\), either coordinate at any of the three
+boundaries may carry the one remaining cell. For \(xz=2\) there are
+two choices of \((x,z)\) and no cells. This contributes eight.
+
+The count for each ordered choice with two missing edges is
+\(5+(14m-18)+8=14m-5\). The total is therefore
+\[
+ (2r+1)+(14r-5)+\bigl(14(r+1)-5\bigr)=30r+5.\qedhere
+\]
+\end{proof}
+
+\paragraph{Example.}
+Take levels \(L,A,B,R\) of sizes \(1,3,4,1\), with one position
+reversal at the middle boundary. With subscripts in position order,
+the two orders read
+\[
+\begin{array}{@{}l@{\quad}ccccccccc@{}}
+\text{Position}&L&A_1&A_2&B_1&A_3&B_2&B_3&B_4&R\\
+\text{Value}&L&A_3&A_2&A_1&B_4&B_3&B_2&B_1&R .
+\end{array}
+\]
+Reading the value ranks in position order gives \(143827659\). The pair \(LR\) has an intermediate
+point, while \(A_3B_1\) is inverted. The other 18 cross pairs are covers.
+
+\paragraph{Computing the ranks.}
+Starting with the levels in increasing order, give each point its rank
+on each axis before the reversals. A recorded cell increases the lower
+point's rank by one and decreases the higher point's rank by one on
+its axis. Adding these changes counts precisely the predecessors gained
+or lost by each point. This yields all the ranks without sorting.
+
+\newpage
+\section{Refinement by the two missing edges}
+The construction also distinguishes the four possible graph types.
+Call the complete bipartite graph \(K_{r-1,r+2}\) type A. For the other three
+types the missing edges share a vertex in the smaller part (B), share
+a vertex in the larger part (C), or are disjoint (D). We count
+permutations of each type.
+
+\paragraph{Two levels.}
+For either order of the two part sizes, the two-cell diagrams give two
+choices of axis for each possible side of the shared endpoint.
+With one cell on each axis the missing edges use opposite ends of
+both levels and are disjoint. Over the two orders the contributions
+to B, C and D are \(4,4,2\).
+
+\paragraph{Three levels.}
+Write \(X,Y,Z\) for the levels, with \(\card X=x\),
+\(\card Z=m-x\), and \(\card Y=\ell\). Use subscripts \(1\) and
+\(*\) for the first and last points in position order.
+The table identifies the missing edge contributed by the first cell of each rectangle.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Boundary&Position reversal&Value reversal\\
+\midrule
+\(X,Y\)&\(X_*Y_1\)&\(X_1Y_*\)\\
+\(Y,Z\)&\(Y_*Z_1\)&\(Y_1Z_*\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put \(\delta=\mathbf{1}_{x=1}+\mathbf{1}_{m-x=1}\).
+Placing both cells in one rectangle gives four choices with a common
+outer point. A common middle point requires two distinct points on
+the relevant outer level, leaving \(4-2\delta\) choices.
+
+Using both axes at one boundary gives a common outer point precisely
+when that outer level is a singleton. This gives \(\delta\) shared and
+\(2-\delta\) disjoint choices. Using one cell at each boundary gives
+a common middle point for opposite axes and disjoint edges for equal
+axes. Each happens twice. Thus the counts for a common outer point,
+a common middle point and disjoint edges are
+\[
+ (4+\delta,\;6-2\delta,\;4-\delta).
+\]
+Summing over \(x=1,\ldots,m-1\) gives
+\((4m-2,6m-10,4m-6)\), since \(\sum_x\delta=2\).
+The outer levels belong to the smaller part for \(m=r\) and to the
+larger part for \(m=r+1\). Exchanging the first two columns for the
+latter order gives totals \(10r-6,10r-8,8r-8\) for B, C and D.
+
+\paragraph{Four levels.}
+When both outer levels are singletons, the first and last boundaries
+share the corresponding outer endpoint with the missing outer pair.
+The middle boundary gives disjoint edges. Each boundary allows either
+axis. Over both orders of part sizes this gives four of each type.
+When the outer sizes are \(1,2\) or \(2,1\), the two missing edges
+share the singleton. This adds two each to B and C.
+
+\paragraph{Totals.}
+Type A contributes one two-level arrangement per order and
+\(2r-1\) three-level arrangements in all. The resulting counts are
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Cover graph&Two levels&Three levels&Four levels&Total\\
+\midrule
+A. Complete bipartite&2&\(2r-1\)&0&\(2r+1\)\\
+B. Shared in smaller part&4&\(10r-6\)&6&\(10r+4\)\\
+C. Shared in larger part&4&\(10r-8\)&6&\(10r+2\)\\
+D. Disjoint&2&\(8r-8\)&4&\(8r-2\)\\
+\midrule
+All types&12&\(30r-23\)&16&\(30r+5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\section{Related work}
+Adin and Roichman~\cite[Lemma~2.7 and Proposition~2.9]{AR} study the
+strong descent graph and classify the maximum down-degree case.
+Complementing values by \(c_i=n+1-\pi_i\) sends increasing empty
+rectangles to decreasing ones. The map \(i\mapsto c_i\) identifies
+our graph with the strong descent graph of \(c\). Hence our counts
+also hold for down-degree.
+
+By a bound of Erd\H{o}s recalled in~\cite{ZFL}, a triangle-free
+non-bipartite graph on \(2r+1\) vertices has at most \(r^2+1\) edges.
+Lemma~\ref{cut} proves the needed case directly. The range \(n\ge2k\)
+for fixed low exponents in~\cite{scope} excludes \(k=M-2\),
+since \(2k-n=2r^2-5\).
+
+\section{Formal verification and computation}
+In Lean and Mathlib v4.24.0, \texttt{BoxTwo.odd\_box12\_defect\_two}
+counts the filtered finite set of permutations of \(\mathrm{Fin}(2r+1)\).
+Subtracting one from both coordinates preserves all strict inequalities.
+The proof uses the bijection of Lemma~\ref{realize} and the total in
+Section~5. The endpoint refinement of Section~6 is a separate
+mathematical argument. The theorem and its fully expanded statement
+use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Kernel replay checked 512 distinct declarations in 15 project modules.
+
+The project is in the \href{https://github.com/raqeraw1215/odd-box12-lean/tree/main/defect-two}{\texttt{defect-two}} directory of the companion repository.
+The theorem \texttt{layer\_equiv} proves the bijection and
+\texttt{profile\_count} evaluates its domain. The graph argument reuses
+elementary counting identities from~\cite{one}. Neither the penultimate
+coefficient formula nor a bipartiteness hypothesis is needed.
+
+At lengths seven and nine, exhaustive checks agree with the generated
+bipartite permutations and their graph types, point for point.
+At length seven there are \(7+34+32+22=95\) such permutations and another
+34 with non-bipartite graphs. The formal proof uses no enumeration of
+small instances.
+
+\paragraph{Provenance.}
+The requester proposed the question from public data. OpenAI Codex
+agents developed the proof, wrote the paper and Lean project, and
+ran the checks. The search report documents the limits of the priority
+assessment. No independent human peer review is claimed.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{AR} R. M. Adin and Y. Roichman,
+\href{https://www.mat.univie.ac.at/~slc/s/s53adinroi.pdf}{\emph{On degrees in the Hasse diagram of the strong Bruhat order}}.
+\arxiv{math/0505020}.
+\bibitem{KQX} S. Kitaev, D. Qiu and C. Xu,
+\emph{Coincidences and growth of boxed mesh patterns} (2026).
+\arxiv{2609.13764}.
+\bibitem{ZFL} L. Zou, L. Feng and Y. Li,
+\emph{Spectral extremal problems for non-bipartite graphs without odd cycles}.
+\arxiv{2507.11817}.
+\bibitem{data} Is It Solved,
+\href{https://github.com/isitsolved/journal/blob/37551949f83b7867acbf41e8a15ed605b8271ff8/papers/iis-2611-00212-boxed-12-counts-on-permutations-exact-unimodality-checks/README.md}{\emph{Boxed 12 counts on permutations: exact unimodality checks}},
+iis:2611.00212 (2026), coefficient tables through \(n=15\).
+\bibitem{scope} SCOPE2026,
+\href{https://github.com/SCOPE-Science/SCOPE2026/blob/1e494d20be453d7a26ace24364c156f4d4dffa20/2026/11/02/polynomial-stabilization-of-fixed-low-bruhat-up-degree-layers--ab2bac71ce92/RESULT.md}{\emph{Polynomial stabilization of fixed low Bruhat up-degree layers}}
+(2 November 2026).
+\bibitem{one} \href{https://github.com/raqeraw1215/odd-box12-lean/blob/main/output/pdf/OddBox12.pdf}{\emph{The penultimate coefficient of the boxed 12 distribution in odd length}}.
+Companion manuscript and Lean formalization (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

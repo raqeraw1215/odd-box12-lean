@@ -1,6 +1,6 @@
 # Prior art and scope of the result
 
-**Review date** — 11 December 2026, Los Angeles. The initial review preceded the proof. Supplementary searches checked equivalent formulas and identified related proof repositories. The [Chinese report](Literature.md) includes the data archive, its SHA-256 digest and links to individual records.
+**Review date** — 11 December 2026, Los Angeles. The initial review preceded the proof. Supplementary searches checked equivalent formulas and identified related proof repositories. The [data and literature notes](Literature.md) includes the data archive, its SHA-256 digest and links to individual records.
 
 ## Assessment
 

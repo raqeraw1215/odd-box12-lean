@@ -1,0 +1,9 @@
+Tectonic 0.17.0+20260731
+$env:FONTCONFIG_FILE = (Resolve-Path -LiteralPath scripts/windows-fonts.conf).Path
+$ tectonic --outdir output/pdf paper/BoxTwo.tex
+note: Running TeX ...
+note: Rerunning TeX because "BoxTwo.out" changed ...
+note: Running xdvipdfmx ...
+note: Writing `output/pdf\BoxTwo.pdf` (77.0791015625 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+Exit code 0
